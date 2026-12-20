@@ -62,3 +62,24 @@ export function footerText(windows: UsageWindow[], stale = false) {
   const window = primary ?? windows[0]
   return `${primary ? "" : `${windowLabel(window.limit_window_seconds)} `}${remainingPercent(window.used_percent)}%${stale ? " (stale)" : ""}`
 }
+
+export function limitsText(windows: UsageWindow[]) {
+  if (!windows.length) return "OpenAI usage unavailable. Check your ChatGPT connection and retry."
+  return windows.map(window => {
+    const left = remainingPercent(window.used_percent)
+    return `${windowLabel(window.limit_window_seconds)}: ${usageBar(left)} ${left}% left\n${resetText(window.reset_at)}`
+  }).join("\n\n")
+}
+
+export function warningLevel(
+  window: UsageWindow,
+  thresholds: number[],
+  previous?: { reset: number; level: number },
+) {
+  if (window.reset_at * 1000 <= Date.now()) return
+  const left = remainingPercent(window.used_percent)
+  const level = Math.min(...thresholds.filter(n => left <= n))
+  if (!Number.isFinite(level)) return
+  if (previous?.reset === window.reset_at && previous.level <= level) return
+  return level
+}

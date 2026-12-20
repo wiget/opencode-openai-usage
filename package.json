@@ -24,7 +24,7 @@
     "pack:check": "npm pack --dry-run"
   },
   "dependencies": {
-    "@opencode/plugin": "^2.3.0"
+    "@opencode/plugin": "^2.6.6"
   },
   "peerDependencies": {
     "@opentui/core": ">=0.8.4",

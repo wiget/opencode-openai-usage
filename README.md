@@ -1,14 +1,14 @@
 # OpenAI Usage for OpenCode
 
 `opencode-openai-usage` is a small OpenCode V2 plugin that displays remaining
-ChatGPT/Codex subscription allowance in the terminal footer and sidebar.
+ChatGPT/Codex subscription allowance in the terminal footer, sidebar and session forms.
 
 **Status:** experimental. Install directly from GitHub; the plugin is not
 published on npm.
 
 ## Requirements
 
-- **OpenCode V2.** The plugin targets the **2.3.0** SDK; compatibility with other
+- **OpenCode V2.** The plugin targets the **2.6.6** SDK; compatibility with other
   versions is not guaranteed.
 - An active **OpenAI ChatGPT OAuth connection** in OpenCode whose credentials are
   accepted by the subscription usage endpoint. An OpenAI Platform API key does
@@ -38,6 +38,40 @@ For example, a sidebar reading of **65% left** is:
 
 Each full column represents 10 percentage points; half a column represents 5.
 Bars round to the nearest 5%; numeric percentages are rounded to whole percentages.
+
+## Session commands and warnings
+
+Run `/limits` to open a session form with the remaining percentages in its
+title and bars and reset countdowns in the field description. Dismiss the form
+when finished. Running the command again replaces the previous usage form.
+Readings share the terminal's 60-second cache. The command does not start a
+model turn or inject a message into the conversation.
+
+The client must expose server commands and session forms. Android rendering
+has not been verified. Forms are visible to clients connected to the same
+session, including terminal clients. They are snapshots, not push notifications.
+
+After a top-level OpenAI session finishes model work, the plugin checks for
+windows at or below **25%** or **10%** remaining. It shows a form on the first
+low reading and again if a more severe threshold is reached. A pending form
+defers the warning until another idle check. Warnings are tracked per window
+and reset time in memory; reloading the plugin can repeat a warning.
+
+To customize the thresholds, use an object in place of the plugin's string
+entry in `plugins`. Set `warningThresholds` to `[]` to disable automatic
+checks while keeping `/limits`.
+
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugins": [
+    {
+      "package": "https://github.com/wiget/opencode-openai-usage",
+      "options": { "warningThresholds": [15, 5] }
+    }
+  ]
+}
+```
 
 ## Colors
 
