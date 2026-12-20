@@ -42,8 +42,8 @@ Bars round to the nearest 5%; numeric percentages are rounded to whole percentag
 ## Session commands and warnings
 
 Run `/limits` to open a session form with the remaining percentages in its
-title and bars and reset countdowns in the field description. Dismiss the form
-when finished. Running the command again replaces the previous usage form.
+title and bars and reset countdowns in the field description. The only option,
+**Done**, is preselected. Running the command again replaces the previous usage form.
 Readings share the terminal's 60-second cache. The command does not start a
 model turn or inject a message into the conversation.
 

@@ -53,6 +53,11 @@ test("limits shares RPC cache, replaces its own form and preserves unrelated for
   assert.equal(forms.length, 2)
   assert.equal(forms[0].title, "Other")
   assert.match(forms[1].title, /5h: 25%, 7d: 95% left/)
+  const [field] = forms[1].fields
+  assert.equal(field.type, "string")
+  assert.deepEqual(field.options, [{ value: "done", label: "Done" }])
+  assert.equal(field.default, "done")
+  assert.equal(field.custom, false)
   assert.match(forms[1].fields[0].description, /██▌░░░░░░░ 25% left\nResets in 1h 0m/)
   assert.doesNotMatch(JSON.stringify(forms), /mock-account|Bearer/)
 })

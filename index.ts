@@ -58,7 +58,15 @@ export default Plugin.define({
       await forms.create({
         sessionID, title: summary ? `${title} · ${summary} left` : "OpenAI usage unavailable",
         metadata: { source },
-        fields: [{ key: "ack", type: "boolean", title: "Acknowledged", description: limitsText(windows) }],
+        fields: [{
+          key: "action",
+          type: "string",
+          title: windows.length ? "Remaining allowance" : "Connection status",
+          description: limitsText(windows),
+          options: [{ value: "done", label: "Done" }],
+          default: "done",
+          custom: false,
+        }],
       })
     }
 
