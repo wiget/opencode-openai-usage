@@ -1,10 +1,10 @@
 /** @jsxImportSource @opentui/solid */
-import { Plugin } from "@opencode/plugin/tui"
+import type { Plugin } from "@opencode/plugin/tui"
 import { createSignal, For, Show } from "solid-js"
 import { footerText, footerWindows, remainingPercent, resetText, stackedBar, usageBar, windowLabel } from "./format"
 import { Usage, type UsageResult, type UsageWindow } from "./rpc"
 
-export default Plugin.define({
+export default {
   id: "opencode-openai-usage",
   setup(ctx) {
     const [windows, setWindows] = createSignal<UsageWindow[]>([])
@@ -102,4 +102,4 @@ export default Plugin.define({
       controller.abort()
     }
   },
-})
+} satisfies Plugin.Definition

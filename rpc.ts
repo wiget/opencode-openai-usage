@@ -1,4 +1,4 @@
-import { Rpc } from "@opencode/plugin/rpc"
+import type { Rpc } from "@opencode/plugin/rpc"
 
 export type UsageWindow = {
   used_percent: number
@@ -8,7 +8,7 @@ export type UsageWindow = {
 
 export type UsageResult = { windows: UsageWindow[] }
 
-export const Usage = Rpc.define({
+export const Usage = {
   id: "opencode-openai-usage",
   events: {},
   methods: {
@@ -36,4 +36,4 @@ export const Usage = Rpc.define({
       },
     },
   },
-})
+} as const satisfies Rpc.Definition

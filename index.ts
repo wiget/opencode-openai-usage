@@ -1,8 +1,8 @@
-import { Plugin } from "@opencode/plugin"
+import type { Plugin } from "@opencode/plugin"
 import { Usage, type UsageResult, type UsageWindow } from "./rpc.ts"
 import { limitsText, remainingPercent, warningLevel, windowLabel } from "./format.ts"
 
-export default Plugin.define({
+export default {
   id: "opencode-openai-usage",
   async setup(ctx) {
     let cached: { accountID: string; time: number; usage: UsageResult } | undefined
@@ -116,4 +116,4 @@ export default Plugin.define({
       }
     })
   },
-})
+} satisfies Plugin.Plugin
